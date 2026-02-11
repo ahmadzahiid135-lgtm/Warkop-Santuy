@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Warkop Santuy</title>
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') no-repeat center center;
+    background-size:cover;
+}
+.container{
+    background:rgba(0,0,0,0.8);
+    color:white;
+    max-width:1100px;
+    margin:0 auto;
+    padding:15px;
+}
+
+/* MODE TERANG */
+body.light .container{background:#fafafa;color:#222}
+body.light .item{background:#eaeaea;color:#000}
+
+header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:10px 0;
+}
+header img{width:60px;border-radius:50%}
+
+h1,h2,p{text-align:center}
+
+/* MENU SEJAJAR DENGAN GAMBAR */
+.menu{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:12px;
+}
+
+.item{
+    background:#3e2723;
+    border-radius:8px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    text-align:center;
+}
+
+.item img{
+    width:100%;
+    height:120px;
+    object-fit:cover;
+}
+
+.item .info{padding:8px}
+
+.btn{
+    display:block;
+    margin:6px;
+    padding:6px;
+    background:#25d366;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:13px;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:8px;
+}
+.gallery img{
+    width:100%;
+    height:130px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+.map{margin-top:15px}
+
+.wa-float{position:fixed;right:15px;bottom:15px;width:55px;height:55px;z-index:999}
+
+@media(max-width:600px){
+    .item img{height:100px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/45/A_small_cup_of_coffee.JPG" />
+<h1>WARKOP SANTUY</h1>
+</header>
+
+<p>Kp. Pulotiga, Desa Banjarsari, Kec. Sukatani, Kab. Bekasi, Jawa Barat</p>
+
+<h2>Galeri Warkop</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24" />
+<img src="https://images.unsplash.com/photo-1521302080334-4bebac2763a6" />
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085" />
+<img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" />
+</div>
+
+<h2>Daftar Menu</h2>
+<div class="menu" id="menu"></div>
+
+<h2>Lokasi Kami</h2>
+<div class="map">
+<iframe width="100%" height="300" style="border:0" loading="lazy" allowfullscreen
+src="https://www.google.com/maps?q=kp.pulotiga%20desa%20banjarsari%20kec%20sukatani%20kab%20bekasi%20jawa%20barat&output=embed"></iframe>
+</div>
+
+<p>Telp/WA: 085720516350 | Email: ahmadzahiid135@gmail.com</p>
+
+</div>
+
+<a class="wa-float" href="https://wa.me/6285720516350?text=Halo%20Warkop%20Santuy" target="_blank">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="100%" />
+</a>
+
+<script>
+const menus=[
+{n:'Kopi Hitam – Rp5.000',img:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd'},
+{n:'Kopi Susu – Rp6.000',img:'https://images.unsplash.com/photo-1511920170033-f8396924c348'},
+{n:'Es Kopi Susu – Rp8.000',img:'https://images.unsplash.com/photo-1554118811-1e0d58224f24'},
+{n:'Cappuccino – Rp10.000',img:'https://images.unsplash.com/photo-1521302080334-4bebac2763a6'},
+{n:'Teh Manis – Rp4.000',img:'https://images.unsplash.com/photo-1517959105821-eaf2591984ca'},
+{n:'Es Jeruk – Rp6.000',img:'https://images.unsplash.com/photo-1598514983318-2f64f8f4796c'},
+{n:'Indomie Goreng – Rp7.000',img:'https://images.unsplash.com/photo-1589302168068-964664d93dc0'},
+{n:'Nasi Goreng – Rp12.000',img:'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d'},
+{n:'Roti Bakar – Rp8.000',img:'https://images.unsplash.com/photo-1608198093002-ad4e005484ec'},
+{n:'Kentang Goreng – Rp9.000',img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877'}
+];
+
+let h='';
+menus.forEach(m=>{
+ const t=encodeURIComponent('Pesan '+m.n);
+ h+=`<div class='item'>
+ <img src='${m.img}' />
+ <div class='info'>${m.n}</div>
+ <a class='btn' target='_blank' href='https://wa.me/6285720516350?text=${t}'>Pesan Sekarang</a>
+ </div>`;
+});
+document.getElementById('menu').innerHTML=h;
+</script>
+
+</body>
+</html>
